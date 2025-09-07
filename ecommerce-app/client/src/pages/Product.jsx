@@ -18,7 +18,7 @@ export default function Product() {
       if (maxPrice) query.append("maxPrice", maxPrice);
 
       const res = await axios.get(`/item?${query.toString()}`);
-      if (res.data.success) setItems(res.data.data);
+      if (res.data.success) setItems(res.data.data || []);
       else setItems([]);
     } catch (err) {
       console.error(err);
@@ -41,7 +41,7 @@ export default function Product() {
         { headers: { Authorization: `Bearer ${token}` } }
       );
 
-      if (res.data.success) alert("Item added to cart ✅");
+      if (res.data.success) alert("Item added to cart ");
       else alert("Failed to add item to cart");
     } catch (err) {
       console.error(err);
